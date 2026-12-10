@@ -17,8 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         branch: ["getpatched/focal", "getpatched/jammy"]
-    uses: getpatched/actions/.github/workflows/package-ci.yml@760af289a4398e9a439ee11afd145fce32d65753
+    uses: getpatched/actions/.github/workflows/package-ci.yml@e5e02a265ceabc86b8a0a9b3bdb7cfa9340716ae
     with:
-      tooling_ref: 760af289a4398e9a439ee11afd145fce32d65753
+      tooling_ref: e5e02a265ceabc86b8a0a9b3bdb7cfa9340716ae
       drift: true
       recipe_ref: refs/heads/${{ matrix.branch }}
