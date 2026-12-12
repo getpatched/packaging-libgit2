@@ -31,6 +31,8 @@ The package version appends `+getpatched1` to the Ubuntu version. Additional pat
 
 [Package CI](https://github.com/getpatched/packaging-libgit2/actions/workflows/package-ci.yml) builds every configured target in the exact commit pushed to `main`, `getpatched/focal`, and `getpatched/jammy`. The workflow verifies installation through a temporary signed APT repository, runs the configured installed checks, and retains build inputs and paired scan evidence. Release verification and publication use the separate Platform workflow.
 
+The [Jammy verification request](requests/ubuntu-jammy-amd64.json) pins a successful [Package CI run](https://github.com/getpatched/packaging-libgit2/actions/runs/49010709220) on `getpatched/jammy`. Platform reads requests from this repository's default branch. The `verify` operation asks for a fresh independent build and cannot stage or publish packages. For a new request, use the exact target ID as the filename and update the version, commit and CI attempt together in a reviewed pull request.
+
 The Platform release workflow requires baseline and patched regression evidence, paired scans, and a clean signed APT client check. Both published versions use the immediate-public policy. See the [public APT guide](https://github.com/getpatched/platform/blob/main/docs/public-apt.md) for supported binary names, installation, and source retrieval.
 
 ## Licensing
