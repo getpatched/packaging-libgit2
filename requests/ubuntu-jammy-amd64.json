@@ -1,0 +1,6 @@
+{
+  "operation": "verify",
+  "version": "1.1.0+dfsg.1-4.1ubuntu0.1+getpatched1",
+  "commit": "dc0f86e4fd044a9436ae8b196a42fd18acab562f",
+  "run": "https://github.com/getpatched/packaging-libgit2/actions/runs/49010709220/attempts/1"
+}
