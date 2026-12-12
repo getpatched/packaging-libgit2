@@ -1,16 +1,21 @@
 # GetPatched libgit2 recipe
 
-This repository contains the public recipe for backporting libgit2 security fixes to Ubuntu 20.04 Focal. The recipe pins Ubuntu's public source package and records target-specific patches, regression fixtures, and licensing evidence.
+This repository contains public recipes for backporting selected libgit2 fixes to Ubuntu 20.04 Focal and Ubuntu 22.04 Jammy. Each target pins an Ubuntu public source package and records its patches, tests, and licensing evidence.
 
-## Supported target
+Package CI tests the target distribution and architecture in Linux containers. The containers share the runner kernel. This recipe has no kernel-specific test matrix. [GetPatched support scope](https://github.com/getpatched/platform/blob/main/docs/project-policies.md#support-scope)
+
+[Package manifest](package-manifest.json) · [Patch metadata](patches/metadata.json)
+
+## Supported targets
 
 | Distribution | Architecture | Source version | Candidate version | Status |
 | --- | --- | --- | --- | --- |
-| Ubuntu Focal | amd64 | `0.28.4+dfsg.1-2ubuntu0.1` | `0.28.4+dfsg.1-2ubuntu0.1+getpatched1` | Unverified development candidate |
+| Ubuntu 20.04 Focal | amd64 | `0.28.4+dfsg.1-2ubuntu0.1` | `0.28.4+dfsg.1-2ubuntu0.1+getpatched1` | [Public, signed APT install and source retrieval verified](https://github.com/getpatched/platform/actions/runs/48944823633) |
+| Ubuntu 22.04 Jammy | amd64 | `1.1.0+dfsg.1-4.1ubuntu0.1` | `1.1.0+dfsg.1-4.1ubuntu0.1+getpatched1` | [Public, signed APT install and source retrieval verified](https://github.com/getpatched/platform/actions/runs/48944829721) |
 
-Debian Bookworm and Trixie are excluded because their current public source packages include fixes for the requested libgit2 issues. Ubuntu releases other than Focal and arm64 are not declared supported here. This target uses the latest public Focal source package; no Ubuntu Pro or ESM package is used.
+The configured architecture is amd64. Both recipes use the public Ubuntu archive. Ubuntu Pro and ESM compatibility is outside the documented scope.
 
-The source descriptor and both source archives are pinned by SHA-256 in `targets/ubuntu/focal-amd64.json`, matching the signed Ubuntu source index. The signed index authenticates the file checksums; the individual `.dsc` uploader signature has not been separately verified.
+The [Focal target](targets/ubuntu/focal-amd64.json) and the [Jammy target on its maintained branch](https://github.com/getpatched/packaging-libgit2/blob/getpatched/jammy/targets/ubuntu/jammy-amd64.json) pin the source descriptor and archives by SHA-256. The signed Ubuntu source index authenticates the checksums. Individual `.dsc` uploader signatures have not been separately verified.
 
 ## Backports
 
@@ -18,7 +23,7 @@ The source descriptor and both source archives are pinned by SHA-256 in `targets
 - **CVE-2026-53585:** limits declared object sizes while unpacking untrusted pack data. The limit is checked before applying a pack delta; ordinary binary patch application remains independent of the pack limit.
 - **CVE-2026-53586:** passes the current redirected server URL to the credentials callback so applications can make the credential decision for the actual endpoint.
 
-Each patch is version scoped to the pinned Focal source, records its upstream commit and CVE in DEP-3 metadata, and has an associated regression fixture or test. **The patches and installed-package checks remain unverified; this repository does not claim the CVEs are fixed yet.** CVE-2026-53587 is excluded because the audited Focal implementation does not contain the affected object-format code.
+Each patch is scoped to its pinned target and records its upstream commit and CVE in DEP-3 metadata. The target recipes link the associated regression checks. CVE-2026-53587 is excluded from Focal because the audited implementation does not contain the affected object-format code.
 
 The package version appends `+getpatched1` to the Ubuntu version. Additional patches on the same source increment the GetPatched serial; a different distro source version requires a separately pinned target and fresh verification.
 
@@ -26,7 +31,7 @@ The package version appends `+getpatched1` to the Ubuntu version. Additional pat
 
 [Package CI](https://github.com/getpatched/packaging-libgit2/actions/workflows/package-ci.yml) builds every configured target in the exact commit pushed to `main`, `getpatched/focal`, and `getpatched/jammy`. The workflow verifies installation through a temporary signed APT repository, runs the configured installed checks, and retains build inputs and paired scan evidence. Release verification and publication use the separate Platform workflow.
 
-Before release, the hosted workflow must build the actual Ubuntu source and binary packages, reproduce each issue in the exact installed baseline, pass the patched installed regressions and consumer checks, compare fixed-database package-aware scans, and verify signed APT installation and source retrieval from a clean client. No binary is published by this development recipe. A passing release will be public immediately with no sponsor gate or delay.
+The Platform release workflow requires baseline and patched regression evidence, paired scans, and a clean signed APT client check. Both published versions use the immediate-public policy. See the [public APT guide](https://github.com/getpatched/platform/blob/main/docs/public-apt.md) for supported binary names, installation, and source retrieval.
 
 ## Licensing
 
