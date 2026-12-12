@@ -2,6 +2,10 @@
 
 This repository contains the public recipe for backporting libgit2 security fixes to Ubuntu 20.04 Focal. The recipe pins Ubuntu's public source package and records target-specific patches, regression fixtures, and licensing evidence.
 
+Package CI tests the target distribution and architecture in Linux containers. The containers share the runner kernel. This recipe has no kernel-specific test matrix. [GetPatched support scope](https://github.com/getpatched/platform/blob/main/docs/project-policies.md#support-scope)
+
+[Package manifest](package-manifest.json) · [Patch metadata](patches/metadata.json)
+
 ## Supported target
 
 | Distribution | Architecture | Source version | Candidate version | Status |
