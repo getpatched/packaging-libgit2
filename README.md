@@ -25,6 +25,8 @@ The package version appends `+getpatched1` to the Ubuntu version. Additional pat
 
 ## Verification and release
 
+[Package CI](https://github.com/getpatched/packaging-libgit2/actions/workflows/package-ci.yml) builds every configured target in the exact commit pushed to `main`, `getpatched/focal`, and `getpatched/jammy`. The workflow verifies installation through a temporary signed APT repository, runs the configured installed checks, and retains build inputs and paired scan evidence. Release verification and publication use the separate Platform workflow.
+
 Before release, the hosted workflow must build the actual Ubuntu source and binary packages, reproduce each issue in the exact installed baseline, pass the patched installed regressions and consumer checks, compare fixed-database package-aware scans, and verify signed APT installation and source retrieval from a clean client. No binary is published by this development recipe. A passing release will be public immediately with no sponsor gate or delay.
 
 ## Licensing
